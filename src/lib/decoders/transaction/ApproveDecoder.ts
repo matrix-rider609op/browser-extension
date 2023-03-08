@@ -28,7 +28,7 @@ export class ApproveDecoder implements TransactionDecoder {
       hostname: message.data.hostname,
       chainId: message.data.chainId,
       user,
-      asset,
+      assets: [asset],
       spender,
     };
   }

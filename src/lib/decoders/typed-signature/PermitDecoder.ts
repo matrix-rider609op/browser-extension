@@ -22,7 +22,7 @@ export class PermitDecoder implements TypedSignatureDecoder {
       hostname: message.data.hostname,
       chainId: message.data.chainId,
       user,
-      asset,
+      assets: [asset],
       spender,
     };
   }
