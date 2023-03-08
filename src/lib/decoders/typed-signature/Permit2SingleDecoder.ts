@@ -1,3 +1,4 @@
+import { BigNumber } from 'ethers';
 import { WarningType } from '../../constants';
 import { AllowanceWarningData, TypedSignatureMessage } from '../../types';
 import { TypedSignatureDecoder } from './TypedSignatureDecoder';
@@ -13,14 +14,18 @@ export class Permit2SingleDecoder implements TypedSignatureDecoder {
     const { token: asset, amount } = details ?? {};
     const user = message.data.address;
 
-    if (!asset || amount === '0') return undefined;
+    try {
+      if (!asset || BigNumber.from(amount).isZero()) return undefined;
+    } catch {
+      return undefined;
+    }
 
     return {
       type: WarningType.ALLOWANCE,
       requestId: message.requestId,
       bypassed: !!message.data.bypassed,
       hostname: message.data.hostname,
-      chainId: message.data.chainId,
+      chainId: Number(domain.chainId ?? message.data.chainId),
       user,
       assets: [asset],
       spender,
